@@ -1,6 +1,6 @@
 🌐 **Language / Idioma:** [English](README.md) | [Português (Brasil)](README.pt-BR.md)
 
-# DemoAccessViolation — Debugging & Preventing Access Violations in Delphi
+# Acess-Violation-no-Delphi — Debugging & Preventing Access Violations in Delphi
 
 Practical Delphi VCL demonstration project built to reproduce, trace inside the IDE, and fix common real-world causes of **Access Violation** (`$C0000005`) errors, including a live visual proof comparing `.Free` vs. `FreeAndNil` memory pointers.
 
