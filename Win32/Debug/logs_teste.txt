@@ -1,0 +1,2 @@
+Log 1: Sistema iniciado com sucesso
+Log 2: Conexao validada
