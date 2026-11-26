@@ -1,6 +1,6 @@
 🌐 **Idioma / Language:** [Português (Brasil)](README.pt-BR.md) | [English](README.md)
 
-# DemoAccessViolation — Como Rastrear e Resolver Access Violation no Delphi
+# Acess-Violation-no-Delphi — Como Rastrear e Resolver Access Violation no Delphi
 
 Projeto prático em VCL desenvolvido para reproduzir, rastrear dentro da IDE e corrigir causas reais frequentes de **Access Violation** (`$C0000005`) no Delphi, incluindo uma prova visual ao vivo comparando o endereço de memória entre `.Free` e `FreeAndNil`.
 
