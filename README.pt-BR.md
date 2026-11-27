@@ -1,55 +1,55 @@
-🌐 **Idioma / Language:** [Português (Brasil)](README.pt-BR.md) | [English](README.md)
+🌐 **Language / Idioma:** [English](README.en.md) | [Português (Brasil)](README.md)
 
-# Acess-Violation-no-Delphi — Como Rastrear e Resolver Access Violation no Delphi
+# Acess-Violation-no-Delphi — Debugging & Preventing Access Violations in Delphi
 
-Projeto prático em VCL desenvolvido para reproduzir, rastrear dentro da IDE e corrigir causas reais frequentes de **Access Violation** (`$C0000005`) no Delphi, incluindo uma prova visual ao vivo comparando o endereço de memória entre `.Free` e `FreeAndNil`.
+Practical Delphi VCL demonstration project built to reproduce, trace inside the IDE, and fix common real-world causes of **Access Violation** (`$C0000005`) errors, including a live visual proof comparing `.Free` vs. `FreeAndNil` memory pointers.
 
-> 📖 **Artigo Completo no Blog:**  
+> 📖 **Full Technical Guide (Portuguese):**  
 > [Access Violation no Delphi: 5 Causas Reais e Como Resolver](https://programacaolivre.com.br/access-violation-delphi/)
 
 ---
 
-## 🎯 O Que Este Projeto Demonstra (4 Botões Interativos)
+## 🎯 What This Demo Project Covers (4 Interactive Buttons)
 
-1. **Objeto Criado Dentro de `if` e Lixo na Stack (`BtnCausa1ObjetoNil`):**
-   * Mostra na prática por que referências locais de objetos têm valor indefinido na pilha (*stack*) se não forem inicializadas com `LObjeto := nil;` antes do `try`, desmistificando o comportamento do `Assigned()`.
-2. **Formulário em "Available Forms" Não Instanciado (`BtnCausa2FormNaoCriado`):**
-   * Demonstra como instanciar telas secundárias sob demanda (`TForm.Create(nil)`) e destruí-las com segurança no bloco `finally` usando `FreeAndNil`.
-3. **`string` Vazia Passada como `PChar` para API do Windows (`BtnCausa3PonteiroInvalido`):**
-   * Explica por que `''` possui ponteiro `nil` (`$00000000`) por baixo dos panos e como reservar buffer com `SetLength` antes de chamar APIs como `GetTempPath`.
-4. **Prova Visual de Memória: `.Free` vs. `FreeAndNil` (`BtnExemploFuncaoObjeto`):**
-   * Exibe na tela o endereço hexadecimal exato do ponteiro (`NativeInt`) antes e depois do `.Free` (mostrando o ponteiro sujo onde `Assigned()` continua retornando `True`) comparado ao `FreeAndNil` (que zera a variável para `$00000000`).
-   * Mostra também o caso legítimo onde o `.Free` ainda é necessário (ao consumir o retorno direto de uma função que devolve objeto sem guardá-lo em variável).
-
----
-
-## 🛠️ Fluxo de Depuração na IDE Abordado no Guia
-
-- **Call Stack (`Ctrl + Alt + S` ou `View > Debug Windows > Call Stack`):** Dê um duplo clique na primeira linha pertencente a uma unit do seu projeto (marcada com bolinha azul) para ir direto à linha culpada no `.pas`.
-- **Janela CPU / Disassembly (`Ctrl + Alt + C`):** Quando o erro estourar dentro do seu próprio `.pas` compilado com debug, leia o comentário em azul-claro logo acima da setinha azul e clique com o **Botão Direito > View Source (`Ctrl + V`)**.
-- **Dica no RAD Studio 11+ (Perfil Windows 32-bit):** Vá em `Tools > Options > Debugger > Embarcadero Debuggers > OS Exceptions`, selecione **Access Violation** e mude **Handled by** de *User Program* para **Debugger** para exibir o botão **Break** na caixa de exceção.
+1. **Conditional Object Creation & Stack Garbage (`BtnCausa1ObjetoNil`):**
+   * Reproduces why local object variables hold undefined stack values if not initialized with `LObj := nil;` before `try`, and exposes the common misconception around `Assigned()`.
+2. **Uninstantiated "Available Forms" (`BtnCausa2FormNaoCriado`):**
+   * Demonstrates safely instantiating secondary forms on demand (`TForm.Create(nil)`) and releasing them inside a `finally` block using `FreeAndNil`.
+3. **Empty `string` Passed as `PChar` to WinAPI (`BtnCausa3PonteiroInvalido`):**
+   * Shows why `''` evaluates to a `nil` pointer (`$00000000`) in Delphi and how pre-allocating buffer space with `SetLength` prevents write violations in Windows API calls (`GetTempPath`).
+4. **Live Memory Proof: `.Free` vs. `FreeAndNil` (`BtnExemploFuncaoObjeto`):**
+   * Displays the exact hexadecimal pointer address (`NativeInt`) before and after calling `.Free` (leaving a dangling pointer where `Assigned()` still returns `True`) versus `FreeAndNil` (which safely resets the pointer to `$00000000`).
+   * Also demonstrates when `.Free` is still legitimately required (consuming an object returned directly by a function without storing it in a variable).
 
 ---
 
-## ✅ Compatibilidade & Padrão de Código
+## 🛠️ IDE Debugging Workflow Covered in the Guide
 
-- **Validado em:** Embarcadero RAD Studio 11+ / Delphi Community Edition e **Delphi 10 Seattle** (alvos Windows 32-bit e 64-bit).
-- **Compilação limpa:** Zero *hints* ou *warnings* (`W1035`).
-- **Sintaxe clássica:** Sem variáveis inline (`var x :=`), sem rotinas obsoletas como `StrCopy`/`StrPCopy` e seguindo rigorosamente o padrão `:= nil` / `FreeAndNil`.
+- **Call Stack (`Ctrl + Alt + S` or `View > Debug Windows > Call Stack`):** Double-click the first project unit line (marked with a blue dot) to jump straight to the offending `.pas` line.
+- **CPU Disassembly (`Ctrl + Alt + C`):** When crashing inside your own debug-compiled `.pas` unit, read the light-blue Pascal source header right above the blue arrow and click **Right-Click > View Source (`Ctrl + V`)**.
+- **RAD Studio 11+ (Windows 32-bit Profile Tip):** Go to `Tools > Options > Debugger > Embarcadero Debuggers > OS Exceptions`, select **Access Violation**, and switch **Handled by** from *User Program* to **Debugger** so the **Break** button appears immediately.
 
 ---
 
-## 🚀 Como Executar na Sua Máquina
+## ✅ Compatibility & Code Standards
 
-1. Clone ou baixe este repositório:
+- **Tested on:** Embarcadero RAD Studio 11+ / Delphi Community Edition and **Delphi 10 Seattle** (Windows 32-bit and 64-bit targets).
+- **Clean compilation:** Zero hints or compiler warnings (`W1035` clean).
+- **Classic Object Pascal syntax:** No inline variables (`var x :=`), no deprecated `StrCopy`/`StrPCopy` routines, and strict `:= nil` / `FreeAndNil` lifecycle management.
+
+---
+
+## 🚀 How to Run
+
+1. Clone or download this repository:
    ```bash
    git clone https://github.com
    ```
-2. Abra o arquivo `.dproj` no Delphi e pressione **`F9`** (executar em modo Debug).
-3. Marque ou desmarque a caixa **"Simular Erro"** para comparar o disparo do erro (e treinar o rastreamento via **Break** / Call Stack / Janela CPU) com a execução protegida.
+2. Open the `.dproj` file in Delphi and press **`F9`** (Run in Debug mode).
+3. Toggle the **"Simular Erro"** checkbox to compare the crashing behavior (and inspect it with **Break** / Call Stack / CPU Window) against the safe implementation.
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Código disponibilizado sob licença MIT para fins educacionais e uso livre em projetos pessoais ou comerciais pelo hub **[Programação Livre](https://programacaolivre.com.br)**.
+Source code provided under the MIT License for educational and commercial use by **[Programação Livre](https://programacaolivre.com.br)**.
