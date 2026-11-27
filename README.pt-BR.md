@@ -5,7 +5,7 @@
 Projeto prático em VCL desenvolvido para reproduzir, rastrear dentro da IDE e corrigir causas reais frequentes de **Access Violation** (`$C0000005`) no Delphi, incluindo uma prova visual ao vivo comparando o endereço de memória entre `.Free` e `FreeAndNil`.
 
 > 📖 **Artigo Completo no Blog:**  
-> [Access Violation no Delphi: 5 Causas Reais e Como Resolver](https://programacaolivre.com.br)
+> [Access Violation no Delphi: 5 Causas Reais e Como Resolver](https://programacaolivre.com.br/access-violation-delphi/)
 
 ---
 
