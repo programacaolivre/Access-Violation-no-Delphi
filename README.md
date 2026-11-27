@@ -5,7 +5,7 @@
 Practical Delphi VCL demonstration project built to reproduce, trace inside the IDE, and fix common real-world causes of **Access Violation** (`$C0000005`) errors, including a live visual proof comparing `.Free` vs. `FreeAndNil` memory pointers.
 
 > 📖 **Full Technical Guide (Portuguese):**  
-> [Access Violation no Delphi: 5 Causas Reais e Como Resolver](https://programacaolivre.com.br)
+> [Access Violation no Delphi: 5 Causas Reais e Como Resolver](https://programacaolivre.com.br/access-violation-delphi/)
 
 ---
 
