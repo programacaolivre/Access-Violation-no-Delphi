@@ -43,7 +43,7 @@ Projeto prático em VCL desenvolvido para reproduzir, rastrear dentro da IDE e c
 
 1. Clone ou baixe este repositório:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/programacaolivre/Access-Violation-no-Delphi.git
    ```
 2. Abra o arquivo `.dproj` no Delphi e pressione **`F9`** (executar em modo Debug).
 3. Marque ou desmarque a caixa **"Simular Erro"** para comparar o disparo do erro (e treinar o rastreamento via **Break** / Call Stack / Janela CPU) com a execução protegida.
